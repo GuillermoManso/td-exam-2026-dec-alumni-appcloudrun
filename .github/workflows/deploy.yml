@@ -26,8 +26,8 @@ jobs:
 
     - name: Build and push Docker image
       run: |
-        docker build -t $IMAGE_NAME_API:latest 
-        docker build -t $IMAGE_NAME_API:$GITHUB_SHA 
+        docker build -t $IMAGE_NAME_API:latest -f .
+        docker build -t $IMAGE_NAME_API:$GITHUB_SHA -f .
         docker push $IMAGE_NAME_API:latest
         docker push $IMAGE_NAME_API:$GITHUB_SHA
 
