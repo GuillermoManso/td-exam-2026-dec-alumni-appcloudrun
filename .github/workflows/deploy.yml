@@ -36,10 +36,9 @@ jobs:
         SERVICE_NAME: python-appcloudrun
         REGION: us-central1
       run: |
-        gcloud run deploy $SERVICE_NAME \
-            --image=$IMAGE_NAME:$GITHUB_SHA \
-            --region=$REGION \
-            --platform=managed \
+        gcloud run deploy python-appcloudrun \
+            --image=$IMAGE_NAME:$latest \
+            --region=$REGION  \
             --project=$PROJECT_ID \
             --allow-unauthenticated \
             --port=8080 \
